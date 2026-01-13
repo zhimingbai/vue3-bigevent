@@ -12,3 +12,15 @@ export const userRegister = ({ username, password, repassword }) => {
     },
   })
 }
+
+// 登录接口
+export const userLogin=({username,password})=>{
+    return request({
+        url:'/api/login',
+        method:'POST',
+        data:{
+            username,
+            password,
+        }
+    })
+}

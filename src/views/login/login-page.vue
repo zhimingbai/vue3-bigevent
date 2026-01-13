@@ -1,9 +1,11 @@
 <script setup>
 import { User, Lock } from '@element-plus/icons-vue'
 import { ref } from 'vue'
-import { userRegister } from '@/api/user'
-const isRegister = ref(true)
+import { userRegister,userLogin } from '@/api/user'
+import {useUserStore} from '@/stores/index'
+import {useRouter} from 'vue-router'
 
+const isRegister = ref(false)
 const form = ref()
 
 // 注册
@@ -61,7 +63,31 @@ const register= async ()=>{
   ElMessage.success('注册成功')
   // 注册成功后，切换到登录页
   isRegister.value = true
+}
 
+// 切换按钮
+const switchRegister = () => {
+  isRegister.value = !isRegister.value
+  // 切换到登录页后，清空表单数据
+  formModel.value = {
+    username: '',
+    password: '',
+    repassword: '',
+  }
+}
+
+const userStore=useUserStore()
+const router=useRouter()
+// 登录
+const login=async ()=>{
+  await form.value.validate() // 校验表单
+  // 校验成功后，发送请求
+  const {data}= await userLogin(formModel.value)
+  userStore.setToken(data.token)
+  // 登录成功后，提示用户
+  ElMessage.success('登录成功')
+  // 登录成功后，跳转到首页
+  router.push('/')
 }
 </script>
 
@@ -120,18 +146,24 @@ const register= async ()=>{
           class="button" type="primary" auto-insert-space> 注册 </el-button>
         </el-form-item>
         <el-form-item class="flex">
-          <el-link type="info" :underline="false" @click="isRegister = false"> ← 返回 </el-link>
+          <el-link type="info" :underline="false" @click="switchRegister"> ← 返回 </el-link>
         </el-form-item>
       </el-form>
-      <el-form ref="form" size="large" autocomplete="off" v-else>
+      <!-- 登录 -->
+      <el-form :model="formModel" :rules="rules" ref="form" size="large" autocomplete="off" v-else>
         <el-form-item>
           <h1>登录</h1>
         </el-form-item>
-        <el-form-item>
-          <el-input :prefix-icon="User" placeholder="请输入用户名"></el-input>
-        </el-form-item>
-        <el-form-item>
+        <el-form-item prop="username">
           <el-input
+            v-model="formModel.username"
+            :prefix-icon="User"
+            placeholder="请输入用户名"
+          ></el-input>
+        </el-form-item>
+        <el-form-item prop="password">
+          <el-input
+            v-model="formModel.password"
             name="password"
             :prefix-icon="Lock"
             type="password"
@@ -145,10 +177,10 @@ const register= async ()=>{
           </div>
         </el-form-item>
         <el-form-item>
-          <el-button class="button" type="primary" auto-insert-space>登录</el-button>
+          <el-button class="button" type="primary" auto-insert-space @click="login">登录</el-button>
         </el-form-item>
         <el-form-item class="flex">
-          <el-link type="info" :underline="false" @click="isRegister = true"> 注册 → </el-link>
+          <el-link type="info" :underline="false" @click="switchRegister"> 注册 → </el-link>
         </el-form-item>
       </el-form>
     </el-col>
