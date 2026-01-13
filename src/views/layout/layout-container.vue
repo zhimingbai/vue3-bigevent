@@ -1,4 +1,5 @@
 <script setup>
+import { onMounted } from 'vue'
 import {
   Management,
   Promotion,
@@ -10,6 +11,50 @@ import {
   CaretBottom,
 } from '@element-plus/icons-vue'
 import avatar from '@/assets/default.png'
+import { useUserStore } from '@/stores/modules/user'
+import { useRouter } from 'vue-router'
+// import { ElMessageBox } from 'element-plus'
+
+// 获取用户基本资料
+const userStore = useUserStore()
+onMounted(() => {
+  userStore.getUser()
+})
+
+// 处理下拉菜单的点击事件
+const router = useRouter()
+const handleCommand = (key) => {
+  if (key === 'logout') {
+    // 退出登录
+    // 确认框
+    ElMessageBox.confirm('确定退出登录吗？', '提示', {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      type: 'warning',
+    })
+      .then(() => {
+        // 确认退出登录
+        ElMessage({
+          type: 'success',
+          message: '退出登录成功',
+        })
+        // 清空数据，跳转登录
+        userStore.setUser({})
+        userStore.removeToken()
+        router.push('/login')
+      })
+      .catch(() => {
+        // 取消退出登录
+        ElMessage({
+          type: 'info',
+          message: '已取消退出登录',
+        })
+      })
+  } else {
+    // 跳转至对应路由
+    router.push(`/user/${key}`)
+  }
+}
 </script>
 
 <template>
@@ -65,12 +110,16 @@ import avatar from '@/assets/default.png'
     </el-aside>
     <el-container>
       <el-header>
-        <div>黑马程序员：<strong>小帅鹏</strong></div>
-        <el-dropdown placement="bottom-end">
+        <div>
+          黑马程序员：<strong>{{ userStore.user.nickname || userStore.user.username }}</strong>
+        </div>
+        <el-dropdown placement="bottom-end" @command="handleCommand">
+          <!-- 下拉菜单，展示给用户看的 -->
           <span class="el-dropdown__box">
-            <el-avatar :src="avatar" />
+            <el-avatar :src="userStore.user.user_pic || avatar" />
             <el-icon><CaretBottom /></el-icon>
           </span>
+          <!-- 下拉菜单，点击触发 -->
           <template #dropdown>
             <el-dropdown-menu>
               <el-dropdown-item command="profile" :icon="User">基本资料</el-dropdown-item>
@@ -84,7 +133,7 @@ import avatar from '@/assets/default.png'
       <el-main>
         <router-view></router-view>
       </el-main>
-      <el-footer>大事件 ©2023 Created by 黑马程序员</el-footer>
+      <el-footer>大事件 ©2026 Created by 黑马程序员</el-footer>
     </el-container>
   </el-container>
 </template>

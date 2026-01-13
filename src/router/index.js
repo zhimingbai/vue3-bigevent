@@ -49,7 +49,7 @@ const router = createRouter({
 // 登录访问拦截 - 默认是直接放行的
 router.beforeEach((to) => {
   const userStore = useUserStore()
-  if (!userStore.token && to.pathname !== '/login') {
+  if (!userStore.token && to.path !== '/login') {
     return '/login'
   }
 })
