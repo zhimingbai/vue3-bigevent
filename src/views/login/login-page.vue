@@ -1,9 +1,9 @@
 <script setup>
 import { User, Lock } from '@element-plus/icons-vue'
 import { ref } from 'vue'
-import { userRegister,userLogin } from '@/api/user'
-import {useUserStore} from '@/stores/index'
-import {useRouter} from 'vue-router'
+import { userRegister, userLogin } from '@/api/user'
+import { useUserStore } from '@/stores/index'
+import { useRouter } from 'vue-router'
 
 const isRegister = ref(false)
 const form = ref()
@@ -55,7 +55,7 @@ const rules = {
 }
 
 // 注册
-const register= async ()=>{
+const register = async () => {
   await form.value.validate() // 校验表单
   // 校验成功后，发送请求
   await userRegister(formModel.value)
@@ -76,13 +76,13 @@ const switchRegister = () => {
   }
 }
 
-const userStore=useUserStore()
-const router=useRouter()
+const userStore = useUserStore()
+const router = useRouter()
 // 登录
-const login=async ()=>{
+const login = async () => {
   await form.value.validate() // 校验表单
   // 校验成功后，发送请求
-  const {data}= await userLogin(formModel.value)
+  const { data } = await userLogin(formModel.value)
   userStore.setToken(data.token)
   // 登录成功后，提示用户
   ElMessage.success('登录成功')
@@ -141,9 +141,9 @@ const login=async ()=>{
           ></el-input>
         </el-form-item>
         <el-form-item>
-          <el-button  
-          @click="register"
-          class="button" type="primary" auto-insert-space> 注册 </el-button>
+          <el-button @click="register" class="button" type="primary" auto-insert-space>
+            注册
+          </el-button>
         </el-form-item>
         <el-form-item class="flex">
           <el-link type="info" :underline="false" @click="switchRegister"> ← 返回 </el-link>
