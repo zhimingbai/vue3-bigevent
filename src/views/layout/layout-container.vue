@@ -13,9 +13,18 @@ import avatar from '@/assets/default.png'
 </script>
 
 <template>
+  <!-- 
+  el-menu 侧边栏菜单
+    :default-active="$route.path" -- 配置默认高亮菜单项
+    text-color="#fff" -- 激活时的文字颜色
+    router -- router选项开启，el-menu-item的index值会与路由路径进行匹配，实现路由跳转
+  el-menu-item 菜单项
+    index -- 菜单项的路径，与路由路径进行匹配，可以配合default-active的值，实现高亮
+  -->
   <el-container class="layout-container">
     <el-aside width="200px">
       <div class="el-aside__logo"></div>
+      <!-- 侧边栏菜单 -->
       <el-menu
         active-text-color="#ffd04b"
         background-color="#232323"
@@ -31,11 +40,14 @@ import avatar from '@/assets/default.png'
           <el-icon><Promotion /></el-icon>
           <span>文章管理</span>
         </el-menu-item>
+        <!-- 多级菜单 -->
         <el-sub-menu index="/user">
+          <!-- 多级菜单的标题 - 具名插槽 title -->
           <template #title>
             <el-icon><UserFilled /></el-icon>
             <span>个人中心</span>
           </template>
+          <!-- 展开的内容 - 默认插槽 -->
           <el-menu-item index="/user/profile">
             <el-icon><User /></el-icon>
             <span>基本资料</span>
