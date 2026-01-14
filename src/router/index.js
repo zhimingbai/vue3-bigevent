@@ -11,7 +11,7 @@ const router = createRouter({
     {
       path: '/',
       component: () => import('@/views/layout/layout-container.vue'),
-      redirect: '/article/manage',
+      redirect: '/article/channel',
       children: [
         {
           path: '/article/manage',

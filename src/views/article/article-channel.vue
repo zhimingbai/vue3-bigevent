@@ -2,6 +2,7 @@
 import { getArticleChannels } from '@/api/article'
 import { Edit, Delete } from '@element-plus/icons-vue'
 import { onMounted, ref } from 'vue'
+import ChannelEdit from '@/views/article/components/ChannelEdit.vue'
 
 // 文章分类列表
 const channels = ref([
@@ -13,6 +14,11 @@ const channels = ref([
 ])
 // 加载中状态
 const loading = ref(false)
+
+// 引入 ChannelEdit 组件实例
+const dialog = ref()
+
+// 获取文章分类列表
 const getChnnels = async () => {
   loading.value = true
   const { data } = await getArticleChannels()
@@ -25,19 +31,25 @@ onMounted(() => {
 
 // 编辑分类
 const onEditChannel = (row, index) => {
-  console.log(row, index)
+  // console.log(row, index)
+  dialog.value.open(row)
 }
 
 // 删除分类
 const onDeleteChannel = (row, $index) => {
   console.log(row, $index)
 }
+
+// 处理添加分类
+const onAddChannel = () => {
+  dialog.value.open({})
+}
 </script>
 
 <template>
   <page-container title="文章分类">
     <template #extra>
-      <el-button type="primary">添加分类</el-button>
+      <el-button type="primary" @click="onAddChannel">添加分类</el-button>
     </template>
     <el-table :data="channels" style="width: 100%" v-loading="loading">
       <el-table-column label="序号" width="100" type="index"></el-table-column>
@@ -65,6 +77,7 @@ const onDeleteChannel = (row, $index) => {
         ><template #empty><el-empty description="暂无数据"></el-empty></template>
       </el-table-column>
     </el-table>
+    <channel-edit ref="dialog"></channel-edit>
   </page-container>
 </template>
 <style lang="scss" scoped></style>
