@@ -1,8 +1,10 @@
 <script setup>
-import { getArticleChannels } from '@/api/article'
+import { getArticleChannels, deleteArticleChannel } from '@/api/article'
 import { Edit, Delete } from '@element-plus/icons-vue'
 import { onMounted, ref } from 'vue'
 import ChannelEdit from '@/views/article/components/ChannelEdit.vue'
+import { ElMessage } from 'element-plus'
+// import { ElMessageBox } from 'element-plus'
 
 // 文章分类列表
 const channels = ref([
@@ -30,19 +32,31 @@ onMounted(() => {
 })
 
 // 编辑分类
-const onEditChannel = (row, index) => {
+const onEditChannel = (row) => {
   // console.log(row, index)
   dialog.value.open(row)
 }
 
 // 删除分类
-const onDeleteChannel = (row, $index) => {
-  console.log(row, $index)
+const onDeleteChannel = async (row) => {
+  await ElMessageBox.confirm('确定删除分类吗？', '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning',
+  })
+  await deleteArticleChannel(row.id)
+  ElMessage.success('删除成功')
+  getChnnels()
 }
 
 // 处理添加分类
 const onAddChannel = () => {
   dialog.value.open({})
+}
+
+// 处理分类成功
+const onSuccess = () => {
+  getChnnels()
 }
 </script>
 
@@ -56,17 +70,17 @@ const onAddChannel = () => {
       <el-table-column prop="cate_name" label="分类名称"></el-table-column>
       <el-table-column prop="cate_alias" label="分类别名"></el-table-column>
       <el-table-column label="操作" width="100">
-        <template #default="{ row, $index }">
+        <template #default="{ row }">
           <el-button
             type="primary"
-            @click="onEditChannel(row, $index)"
+            @click="onEditChannel(row)"
             :icon="Edit"
             circle
             plain
           ></el-button>
           <el-button
             type="danger"
-            @click="onDeleteChannel(row, $index)"
+            @click="onDeleteChannel(row)"
             :icon="Delete"
             circle
             plain
@@ -77,7 +91,7 @@ const onAddChannel = () => {
         ><template #empty><el-empty description="暂无数据"></el-empty></template>
       </el-table-column>
     </el-table>
-    <channel-edit ref="dialog"></channel-edit>
+    <channel-edit ref="dialog" @success="onSuccess"></channel-edit>
   </page-container>
 </template>
 <style lang="scss" scoped></style>

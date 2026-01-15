@@ -1,4 +1,5 @@
 <script setup>
+import { editArticleChannel, addArticleChannel } from '@/api/article'
 import { ref } from 'vue'
 
 // dialog的显示状态
@@ -27,6 +28,8 @@ const rules = {
     },
   ],
 }
+// 表单引用
+const formRef = ref(null)
 
 /**
  * 组件对外暴露一个方法 open,  基于 open 的参数，初始化表单数据，并判断区分是添加 还是 编辑
@@ -44,15 +47,29 @@ defineExpose({
   open,
 })
 
+const emit = defineEmits(['success'])
 // 处理确认提交
-const onSubmit = () => {
+const onSubmit = async () => {
+  await formRef.value.validate()
+  const isEdit = formModel.value.id
+  if (isEdit) {
+    await editArticleChannel(formModel.value)
+    ElMessage.success('编辑分类成功')
+  } else {
+    await addArticleChannel(formModel.value)
+    ElMessage.success('添加分类成功')
+  }
+  // 提交成功后，关闭弹窗
   dialogVisible.value = false
+  // 提交成功后，触发 submit 事件
+  emit('success')
 }
+
 </script>
 
 <template>
   <el-dialog v-model="dialogVisible" :title="formModel.id ? '编辑分类' : '添加分类'" width="30%">
-    <el-form :model="formModel" :rules="rules">
+    <el-form :model="formModel" :rules="rules" ref="formRef">
       <el-form-item
         label="分类名称"
         style="padding-left: 40px; padding-right: 40px"

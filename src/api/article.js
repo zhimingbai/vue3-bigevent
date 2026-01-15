@@ -7,3 +7,30 @@ export const getArticleChannels = () => {
     method: 'GET',
   })
 }
+
+// 添加文章分类
+export const addArticleChannel = (data) => {
+  return request({
+    url: '/my/cate/add',
+    method: 'POST',
+    data,
+  })
+}
+
+// 编辑文章分类
+export const editArticleChannel = (data) => {
+  return request({
+    url: '/my/cate/info',
+    method: 'PUT',
+    data,
+  })
+}
+
+// 删除文章分类
+export const deleteArticleChannel = (id) => {
+  return request({
+    url: '/my/cate/del',
+    method: 'DELETE',
+    params: { id },
+  })
+}
