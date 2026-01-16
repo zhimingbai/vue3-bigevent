@@ -54,20 +54,29 @@ onMounted(() => {
 
 // 分页处理
 const onSizeChange = (size) => {
-  // params.value.pagesize = val
-  // getArticleList()
-  // console.log(`每页显示条数: ${size}`)
   params.value.pagesize=size
   params.value.pagenum=1
   getArticleList()
 }
 // 处理当前页码改变事件
 const onCurrentChange = (page) => {
-  // params.value.pagenum = val
-  // getArticleList()
   params.value.pagenum=page
   getArticleList()
-  // console.log(`页码变化了: ${page}`)
+}
+// 搜索
+const search=()=>{
+  params.value.pagenum=1
+  getArticleList()
+}
+// 重置
+const reset=()=>{
+  params.value={
+    pagenum: 1, // 当前页码
+    pagesize: 4, // 每页显示条数
+    cate_id: '',
+    state: '',
+  }
+  getArticleList()
 }
 </script>
 <template>
@@ -87,8 +96,8 @@ const onCurrentChange = (page) => {
         </el-select>
       </el-form-item>
       <el-form-item style="width: 250px">
-        <el-button type="primary">搜索</el-button>
-        <el-button>重置</el-button>
+        <el-button type="primary" @click="search">搜索</el-button>
+        <el-button @click="reset">重置</el-button>
       </el-form-item>
     </el-form>
 
