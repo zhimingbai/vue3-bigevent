@@ -1,5 +1,5 @@
 <script setup>
-import { ref,onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 import { Edit, Delete } from '@element-plus/icons-vue'
 import ChannelSelect from './components/ChannelSelect.vue'
 import { artGetArticleList } from '@/api/article'
@@ -17,10 +17,10 @@ const articleList = ref([
 ])
 // 定义请求参数
 const params = ref({
-  pagenum: 1,
-  pagesize: 5,
+  pagenum: 1, // 当前页码
+  pagesize: 4, // 每页显示条数
   cate_id: '',
-  state: ''
+  state: '',
 })
 // 总数据量
 const total = ref(0)
@@ -51,6 +51,24 @@ const getArticleList = async () => {
 onMounted(() => {
   getArticleList()
 })
+
+// 分页处理
+const onSizeChange = (size) => {
+  // params.value.pagesize = val
+  // getArticleList()
+  // console.log(`每页显示条数: ${size}`)
+  params.value.pagesize=size
+  params.value.pagenum=1
+  getArticleList()
+}
+// 处理当前页码改变事件
+const onCurrentChange = (page) => {
+  // params.value.pagenum = val
+  // getArticleList()
+  params.value.pagenum=page
+  getArticleList()
+  // console.log(`页码变化了: ${page}`)
+}
 </script>
 <template>
   <page-container title="文章管理">
@@ -104,6 +122,27 @@ onMounted(() => {
         </template>
       </el-table-column>
     </el-table>
+
+    <!-- 分页处理 -->
+    <el-pagination
+      v-model:current-page="params.pagenum"
+      v-model:page-size="params.pagesize"
+      :page-sizes="[2, 3, 4, 5, 10]"
+      :background="true"
+      layout="jumper, total, sizes, prev, pager, next"
+      :total="total"
+      @size-change="onSizeChange"
+      @current-change="onCurrentChange"
+      class="pagination"
+    >
+    </el-pagination>
   </page-container>
 </template>
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+  .pagination {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+</style>
