@@ -21,14 +21,14 @@ const loading = ref(false)
 const dialog = ref()
 
 // 获取文章分类列表
-const getChnnels = async () => {
+const getChannels = async () => {
   loading.value = true
   const { data } = await getArticleChannels()
   channels.value = data.data
   loading.value = false
 }
 onMounted(() => {
-  getChnnels()
+  getChannels()
 })
 
 // 编辑分类
@@ -46,7 +46,7 @@ const onDeleteChannel = async (row) => {
   })
   await deleteArticleChannel(row.id)
   ElMessage.success('删除成功')
-  getChnnels()
+  getChannels()
 }
 
 // 处理添加分类
@@ -56,7 +56,7 @@ const onAddChannel = () => {
 
 // 处理分类成功
 const onSuccess = () => {
-  getChnnels()
+  getChannels()
 }
 </script>
 

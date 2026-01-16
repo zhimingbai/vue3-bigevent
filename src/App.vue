@@ -1,8 +1,12 @@
-<script setup></script>
+<script setup>
+import zhCn from 'element-plus/es/locale/lang/zh-cn.mjs'
+</script>
 
 <template>
   <!-- 只需要留出一个路由出口 -->
-  <router-view></router-view>
+  <el-config-provider :locale="zhCn">
+    <router-view></router-view>
+  </el-config-provider>
 </template>
 
 <style scoped>
