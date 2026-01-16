@@ -34,3 +34,12 @@ export const deleteArticleChannel = (id) => {
     params: { id },
   })
 }
+
+// 获取文章列表
+export const artGetArticleList = (params) => {
+  return request({
+    url: '/my/article/list',
+    method: 'GET',
+    params,
+  })
+}

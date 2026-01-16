@@ -1,7 +1,11 @@
 <script setup>
-import { ref } from 'vue'
+import { ref,onMounted } from 'vue'
 import { Edit, Delete } from '@element-plus/icons-vue'
+import ChannelSelect from './components/ChannelSelect.vue'
+import { artGetArticleList } from '@/api/article'
+import { formatDate } from '@/utils/format'
 
+// 文章列表数据
 const articleList = ref([
   {
     id: 5961,
@@ -10,14 +14,18 @@ const articleList = ref([
     state: '已发布',
     cate_name: '体育',
   },
-  {
-    id: 5962,
-    title: '新的文章啊',
-    pub_date: '2022-07-10 14:54:30.904',
-    state: '草稿',
-    cate_name: '体育',
-  },
 ])
+// 定义请求参数
+const params = ref({
+  pagenum: 1,
+  pagesize: 5,
+  cate_id: '',
+  state: ''
+})
+// 总数据量
+const total = ref(0)
+// loading
+const loading = ref(false)
 
 // 处理编辑事件
 const onEditArticle = (row) => {
@@ -27,6 +35,22 @@ const onEditArticle = (row) => {
 const onDeleteArticle = (row) => {
   console.log(row)
 }
+
+// 获取文章列表数据
+const getArticleList = async () => {
+  loading.value = true
+  const res = await artGetArticleList(params.value)
+  articleList.value = res.data.data
+  total.value = res.data.total
+  // 时间格式化
+  articleList.value.forEach((item) => {
+    item.pub_date = formatDate(item.pub_date)
+  })
+  loading.value = false
+}
+onMounted(() => {
+  getArticleList()
+})
 </script>
 <template>
   <page-container title="文章管理">
@@ -36,13 +60,10 @@ const onDeleteArticle = (row) => {
     <!-- 表单区域 -->
     <el-form inline>
       <el-form-item label="文章分类" style="width: 250px">
-        <el-select>
-          <el-option label="新闻" value="112"></el-option>
-          <el-option label="体育" value="111"></el-option>
-        </el-select>
+        <channel-select v-model:cate_id="params.cate_id"></channel-select>
       </el-form-item>
       <el-form-item label="文章状态" style="width: 250px">
-        <el-select>
+        <el-select v-model="params.state">
           <el-option label="已发布" value="已发布"></el-option>
           <el-option label="草稿" value="草稿"></el-option>
         </el-select>
@@ -54,7 +75,7 @@ const onDeleteArticle = (row) => {
     </el-form>
 
     <!-- 表格区域 -->
-    <el-table :data="articleList">
+    <el-table :data="articleList" v-loading="loading">
       <el-table-column label="序号" type="index" width="100"></el-table-column>
       <el-table-column prop="title" label="文章标题">
         <template #default="{ row }">
