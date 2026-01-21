@@ -3,7 +3,7 @@ import { ref, onMounted } from 'vue'
 import { Edit, Delete } from '@element-plus/icons-vue'
 import ChannelSelect from './components/ChannelSelect.vue'
 import ArticleEdit from './components/ArticleEdit.vue'
-import { artGetArticleList } from '@/api/article'
+import { artGetArticleList,artDelService } from '@/api/article'
 import { formatDate } from '@/utils/format'
 
 // 文章列表数据
@@ -29,8 +29,15 @@ const total = ref(0)
 const loading = ref(false)
 
 // 处理删除事件
-const onDeleteArticle = (row) => {
-  console.log(row)
+const onDeleteArticle = async (row) => {
+  await ElMessageBox.confirm('你确认删除该文章信息吗？', '温馨提示', {
+    type: 'warning',
+    confirmButtonText: '确认',
+    cancelButtonText: '取消'
+  })
+  await artDelService(row.id)
+  ElMessage.success('删除成功')
+  getArticleList()
 }
 
 // 获取文章列表数据

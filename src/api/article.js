@@ -45,7 +45,7 @@ export const artGetArticleList = (params) => {
 }
 
 // 添加文章
-export const artPublishService=(data)=>{
+export const artPublishService = (data) => {
   return request({
     url: '/my/article/add',
     method: 'POST',
@@ -54,19 +54,28 @@ export const artPublishService=(data)=>{
 }
 
 // 通过id获取文章详情
-export const artGetDetailService=(id)=>{
+export const artGetDetailService = (id) => {
   return request({
-    url:'/my/article/info',
-    method:'GET',
-    params:{id},
+    url: '/my/article/info',
+    method: 'GET',
+    params: { id },
   })
 }
 
 // 更新文章
-export const artEditService=(data)=>{
+export const artEditService = (data) => {
   return request({
     url: 'my/article/info',
     method: 'PUT',
     data,
+  })
+}
+
+// 删除文章
+export const artDelService = (id) => {
+  return request({
+    url: 'my/article/info',
+    method: 'DELETE',
+    params: { id },
   })
 }
