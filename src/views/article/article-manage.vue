@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue'
 import { Edit, Delete } from '@element-plus/icons-vue'
 import ChannelSelect from './components/ChannelSelect.vue'
+import ArticleEdit from './components/ArticleEdit.vue'
 import { artGetArticleList } from '@/api/article'
 import { formatDate } from '@/utils/format'
 
@@ -27,10 +28,6 @@ const total = ref(0)
 // loading
 const loading = ref(false)
 
-// 处理编辑事件
-const onEditArticle = (row) => {
-  console.log(row)
-}
 // 处理删除事件
 const onDeleteArticle = (row) => {
   console.log(row)
@@ -54,23 +51,42 @@ onMounted(() => {
 
 // 分页处理
 const onSizeChange = (size) => {
-  params.value.pagesize=size
-  params.value.pagenum=1
+  params.value.pagesize = size
+  params.value.pagenum = 1
   getArticleList()
 }
 // 处理当前页码改变事件
 const onCurrentChange = (page) => {
-  params.value.pagenum=page
+  params.value.pagenum = page
   getArticleList()
 }
 // 搜索
-const search=()=>{
-  params.value.pagenum=1
+const search = () => {
+  params.value.pagenum = 1
   getArticleList()
 }
+
+const articleEditRef=ref(null)
+// 添加
+const onAddArticle = () => {
+  articleEditRef.value.open({})
+}
+const onSuccess=(type)=>{
+   if (type === 'add') {
+    // 如果是添加，需要跳转渲染最后一页，编辑直接渲染当前页
+    const lastPage = Math.ceil((total.value + 1) / params.value.pagesize)
+    params.value.pagenum = lastPage
+  }
+  getArticleList()
+}
+
+// 编辑
+const onEditArticle=(row)=>{
+  articleEditRef.value.open(row)
+}
 // 重置
-const reset=()=>{
-  params.value={
+const reset = () => {
+  params.value = {
     pagenum: 1, // 当前页码
     pagesize: 4, // 每页显示条数
     cate_id: '',
@@ -78,11 +94,12 @@ const reset=()=>{
   }
   getArticleList()
 }
+
 </script>
 <template>
   <page-container title="文章管理">
     <template #extra>
-      <el-button type="primary">添加文章</el-button>
+      <el-button type="primary" @click="onAddArticle">添加文章</el-button>
     </template>
     <!-- 表单区域 -->
     <el-form inline>
@@ -145,13 +162,16 @@ const reset=()=>{
       class="pagination"
     >
     </el-pagination>
+
+    <!-- 添加编辑的抽屉 -->
+     <article-edit ref="articleEditRef" @success="onSuccess"></article-edit>
   </page-container>
 </template>
 <style lang="scss" scoped>
-  .pagination {
-    margin-top: 20px;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-  }
+.pagination {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
 </style>

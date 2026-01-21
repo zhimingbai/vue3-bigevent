@@ -15,12 +15,15 @@ onMounted(() => {
 })
 
 const cate_id = defineModel('cate_id', {
-    required: true,
-    type: [String, Number],
+  required: true,
+  type: [String, Number],
+})
+const width = defineModel('width', {
+  type: String,
 })
 </script>
 <template>
-  <el-select v-model="cate_id" placeholder="请选择文章分类" clearable>
+  <el-select v-model="cate_id" placeholder="请选择文章分类" clearable :style="{ width }">
     <el-option
       v-for="item in channelList"
       :key="item.id"

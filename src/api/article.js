@@ -43,3 +43,12 @@ export const artGetArticleList = (params) => {
     params,
   })
 }
+
+// 添加文章
+export const artPublishService=(data)=>{
+  return request({
+    url: '/my/article/add',
+    method: 'POST',
+    data,
+  })
+}
