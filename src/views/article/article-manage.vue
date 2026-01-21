@@ -66,13 +66,13 @@ const search = () => {
   getArticleList()
 }
 
-const articleEditRef=ref(null)
+const articleEditRef = ref(null)
 // 添加
 const onAddArticle = () => {
   articleEditRef.value.open({})
 }
-const onSuccess=(type)=>{
-   if (type === 'add') {
+const onSuccess = (type) => {
+  if (type === 'add') {
     // 如果是添加，需要跳转渲染最后一页，编辑直接渲染当前页
     const lastPage = Math.ceil((total.value + 1) / params.value.pagesize)
     params.value.pagenum = lastPage
@@ -81,7 +81,7 @@ const onSuccess=(type)=>{
 }
 
 // 编辑
-const onEditArticle=(row)=>{
+const onEditArticle = (row) => {
   articleEditRef.value.open(row)
 }
 // 重置
@@ -94,7 +94,6 @@ const reset = () => {
   }
   getArticleList()
 }
-
 </script>
 <template>
   <page-container title="文章管理">
@@ -164,7 +163,7 @@ const reset = () => {
     </el-pagination>
 
     <!-- 添加编辑的抽屉 -->
-     <article-edit ref="articleEditRef" @success="onSuccess"></article-edit>
+    <article-edit ref="articleEditRef" @success="onSuccess"></article-edit>
   </page-container>
 </template>
 <style lang="scss" scoped>

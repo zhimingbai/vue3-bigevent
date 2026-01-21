@@ -52,3 +52,21 @@ export const artPublishService=(data)=>{
     data,
   })
 }
+
+// 通过id获取文章详情
+export const artGetDetailService=(id)=>{
+  return request({
+    url:'/my/article/info',
+    method:'GET',
+    params:{id},
+  })
+}
+
+// 更新文章
+export const artEditService=(data)=>{
+  return request({
+    url: 'my/article/info',
+    method: 'PUT',
+    data,
+  })
+}

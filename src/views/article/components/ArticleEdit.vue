@@ -4,7 +4,9 @@ import ChannelSelect from './ChannelSelect.vue'
 import { Plus } from '@element-plus/icons-vue'
 import { QuillEditor } from '@vueup/vue-quill'
 import '@vueup/vue-quill/dist/vue-quill.snow.css'
-import { artPublishService } from '@/api/article'
+import { artPublishService, artGetDetailService,artEditService } from '@/api/article'
+import { baseURL } from '@/utils/request'
+import axios from 'axios'
 
 // 抽屉
 const visibleDrawer = ref(false)
@@ -39,7 +41,10 @@ const onPublish = async (state) => {
     fd.append(key, formModel.value[key])
   }
   if (formModel.value.id) {
-    console.log('编辑操作')
+    await artEditService(fd)
+    ElMessage.success('更新成功')
+    visibleDrawer.value = false
+    emit('success','edit')
   } else {
     // 添加请求
     await artPublishService(fd)
@@ -49,13 +54,33 @@ const onPublish = async (state) => {
   }
 }
 
+// 网络图片转File对象函数
+const imageUrlToFile = async (imageUrl, fileName = 'image.jpg') => {
+  try {
+    const response = await axios.get(imageUrl, { responseType: 'blob' })
+    const blob = new Blob([response.data], {
+      type: response.headers['content-type'] || 'image/jpeg',
+    })
+    return new File([blob], fileName, { type: blob.type })
+  } catch (error) {
+    console.error('图片转换失败:', error)
+    throw error
+  }
+}
+
 // 向外暴露的open方法
 const editorRef = ref(null)
 const open = async (row) => {
   visibleDrawer.value = true
   if (row.id) {
     // 编辑，通过id获取详细数据
-    console.log('编辑')
+    const res = await artGetDetailService(row.id)
+    // 数据回显
+    formModel.value = res.data.data
+    // 处理图片路径
+    imgUrl.value = baseURL + formModel.value.cover_img
+    // 提交给后台，需要的是 file 格式的，将网络图片，转成 file 格式
+    formModel.value.cover_img = await imageUrlToFile(imgUrl.value)
   } else {
     // 添加,清空数据
     formModel.value = {
