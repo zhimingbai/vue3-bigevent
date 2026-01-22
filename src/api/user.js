@@ -56,3 +56,7 @@ export const userUploadAvatarService = (avatar) => {
     },
   })
 }
+
+// 更新用户密码
+export const userUpdatePassService = ({ old_pwd, new_pwd, re_pwd }) =>
+  request.patch('/my/updatepwd', { old_pwd, new_pwd, re_pwd })
