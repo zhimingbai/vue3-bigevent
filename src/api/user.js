@@ -32,3 +32,16 @@ export const userGetInfo = () => {
     method: 'GET',
   })
 }
+
+// 更新用户的基本信息
+export const userUpdateInfoService=({id,nickname,email})=>{
+  return request({
+    url:'/my/userinfo',
+    method:'PUT',
+    data:{
+      id,
+      nickname,
+      email,
+    }
+  })
+}
