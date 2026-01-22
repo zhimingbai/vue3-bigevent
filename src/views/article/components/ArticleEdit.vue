@@ -4,7 +4,7 @@ import ChannelSelect from './ChannelSelect.vue'
 import { Plus } from '@element-plus/icons-vue'
 import { QuillEditor } from '@vueup/vue-quill'
 import '@vueup/vue-quill/dist/vue-quill.snow.css'
-import { artPublishService, artGetDetailService,artEditService } from '@/api/article'
+import { artPublishService, artGetDetailService, artEditService } from '@/api/article'
 import { baseURL } from '@/utils/request'
 import axios from 'axios'
 
@@ -44,7 +44,7 @@ const onPublish = async (state) => {
     await artEditService(fd)
     ElMessage.success('更新成功')
     visibleDrawer.value = false
-    emit('success','edit')
+    emit('success', 'edit')
   } else {
     // 添加请求
     await artPublishService(fd)

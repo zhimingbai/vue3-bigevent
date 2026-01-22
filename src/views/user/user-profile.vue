@@ -14,7 +14,8 @@ const form = ref({
 
 // 通过userStore获取用户信息
 const {
-  user: { id, username, nickname, email },getUser
+  user: { id, username, nickname, email },
+  getUser,
 } = useUserStore()
 form.value = { id, username, nickname, email }
 
@@ -66,5 +67,8 @@ const submitForm = async () => {
 <style lang="scss" scoped>
 .el-form {
   margin-top: 20px;
+}
+.el-input {
+  width: 300px;
 }
 </style>

@@ -34,14 +34,25 @@ export const userGetInfo = () => {
 }
 
 // 更新用户的基本信息
-export const userUpdateInfoService=({id,nickname,email})=>{
+export const userUpdateInfoService = ({ id, nickname, email }) => {
   return request({
-    url:'/my/userinfo',
-    method:'PUT',
-    data:{
+    url: '/my/userinfo',
+    method: 'PUT',
+    data: {
       id,
       nickname,
       email,
-    }
+    },
+  })
+}
+
+// 更新用户头像
+export const userUploadAvatarService = (avatar) => {
+  return request({
+    url: '/my/update/avatar',
+    method: 'PATCH',
+    data: {
+      avatar,
+    },
   })
 }
